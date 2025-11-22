@@ -1,0 +1,234 @@
+/* === style.css - Tema Universitas Terbuka (UT) === */
+
+/* ---------- Global ---------- */
+:root {
+  --ut-blue: #003399;
+  --ut-yellow: #f7b500;
+  --ut-gray-bg: #f5f6fa;
+  --ut-gray-border: #dcdde1;
+  --ut-green: #2ecc71;
+  --ut-orange: #e69500;
+  --ut-red: #e84118;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--ut-gray-bg);
+  color: #222;
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 24px 28px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-top: 5px solid var(--ut-blue);
+}
+
+/* ---------- Header & Navigation ---------- */
+header, .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--ut-gray-border);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+header h2 {
+  color: var(--ut-blue);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+header a {
+  text-decoration: none;
+  color: var(--ut-blue);
+  font-size: 14px;
+  background: var(--ut-yellow);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+header a:hover {
+  background: #ffd43b;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--ut-blue);
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--ut-yellow);
+}
+
+/* ---------- Filter & Controls ---------- */
+.controls {
+  margin: 16px 0;
+  padding: 12px;
+  background: #f0f4ff;
+  border: 1px solid #cfd8ff;
+  border-radius: 10px;
+}
+
+.filter-row label {
+  margin-right: 14px;
+  font-size: 14px;
+}
+
+.filter-row select,
+.filter-row input[type="checkbox"] {
+  margin-left: 5px;
+  font-size: 13px;
+}
+
+/* ---------- Table ---------- */
+.stok-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.stok-table th,
+.stok-table td {
+  border: 1px solid var(--ut-gray-border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.stok-table th {
+  background-color: var(--ut-blue);
+  color: white;
+  font-weight: 600;
+}
+
+.stok-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* ---------- Status ---------- */
+.status-aman {
+  color: var(--ut-green);
+  font-weight: 600;
+}
+
+.status-menipis {
+  color: var(--ut-orange);
+  font-weight: 600;
+}
+
+.status-kosong {
+  color: var(--ut-red);
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+/* Variasi tombol */
+button[type="submit"], button.primary {
+  background: var(--ut-blue);
+  color: white;
+}
+
+button[type="submit"]:hover, button.primary:hover {
+  background: #002080;
+}
+
+button[type="button"], button.secondary {
+  background: #e0e0e0;
+  color: #222;
+}
+
+button[type="button"]:hover, button.secondary:hover {
+  background: #ccc;
+}
+
+/* ---------- Form Layout ---------- */
+form {
+  margin-top: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+input, select {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: var(--ut-blue);
+  outline: none;
+}
+
+.form-actions {
+  margin-top: 12px;
+}
+
+/* ---------- Edit Panel ---------- */
+.edit-panel {
+  margin-top: 24px;
+  padding: 14px;
+  border: 2px dashed var(--ut-blue);
+  border-radius: 10px;
+  background: #f8faff;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+footer small {
+  color: var(--ut-blue);
+  font-weight: 500;
+}

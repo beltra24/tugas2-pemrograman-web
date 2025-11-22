@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tracking Delivery Order - Universitas Terbuka</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>
+</head>
+<body>
+  <div id="app" class="container">
+    <header>
+      <h2>Tracking Delivery Order (DO)</h2>
+      <a href="index.html">← Kembali</a>
+    </header>
+
+    <!-- Form tambah DO -->
+    <section class="forms">
+      <h3>Tambah DO Baru</h3>
+      <form @submit.prevent="addDO">
+        <div class="form-grid">
+          <label>Nomor DO: <strong>{{ nextDoNumber }}</strong></label>
+          <label>NIM: <input v-model.trim="form.nim" required></label>
+          <label>Nama: <input v-model.trim="form.nama" required></label>
+
+          <label>Ekspedisi:
+            <select v-model="form.ekspedisi" required>
+              <option value="">Pilih</option>
+              <option v-for="p in pengirimanList" :key="p.kode" :value="p.kode">{{ p.nama }}</option>
+            </select>
+          </label>
+
+          <label>Paket Bahan Ajar:
+            <select v-model="form.paket" @change="onPaketChange" required>
+              <option value="">Pilih paket</option>
+              <option v-for="p in paket" :key="p.kode" :value="p.kode">{{ p.kode }} - {{ p.nama }}</option>
+            </select>
+          </label>
+
+          <div v-if="selectedPaket">
+            <strong>Detail Isi Paket:</strong>
+            <ul>
+              <li v-for="k in selectedPaket.isi" :key="k">{{ k }}</li>
+            </ul>
+          </div>
+
+          <label>Tanggal Kirim: <input type="date" v-model="form.tanggalKirim"></label>
+          <label>Total Harga: <strong>Rp {{ formatNumber(selectedPaket ? selectedPaket.harga : 0) }}</strong></label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Buat DO</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tabel daftar DO -->
+    <section class="table-wrap">
+      <h3>Daftar Delivery Order</h3>
+      <table class="stok-table">
+        <thead>
+          <tr>
+            <th>Nomor DO</th>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Ekspedisi</th>
+            <th>Paket</th>
+            <th>Tanggal Kirim</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(d, key) in reversedTrackingList" :key="key">
+            <td>{{ key }}</td>
+            <td>{{ d.nim }}</td>
+            <td>{{ d.nama }}</td>
+            <td>{{ d.ekspedisi }}</td>
+            <td>{{ d.paket }}</td>
+            <td>{{ d.tanggalKirim }}</td>
+            <td>Rp {{ formatNumber(d.total) }}</td>
+            <td>{{ d.status || 'Baru' }}</td>
+            <td><button @click="openTracking(key)">Lihat Tracking</button></td>
+          </tr>
+          <tr v-if="Object.keys(tracking).length===0">
+            <td colspan="9" style="text-align:center;">Belum ada DO.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Panel tracking detail DO -->
+    <section v-if="selectedDO" class="tracking-panel">
+      <h3>Tracking DO: {{ selectedDOKey }}</h3>
+      <p><strong>Status Saat Ini:</strong> {{ selectedDO.status }}</p>
+
+      <div class="tracking-log">
+        <h4>Riwayat Pengiriman:</h4>
+        <ul>
+          <li v-for="(p, idx) in selectedDO.perjalanan" :key="idx">
+            {{ p.waktu }} — {{ p.keterangan }}
+          </li>
+          <li v-if="selectedDO.perjalanan.length === 0">(Belum ada riwayat tracking)</li>
+        </ul>
+      </div>
+
+      <!-- Form update status tracking -->
+      <form @submit.prevent="addTrackingUpdate">
+        <label>Status Baru:
+          <select v-model="newTracking.status" required>
+            <option value="">Pilih</option>
+            <option>Dalam Perjalanan</option>
+            <option>Tiba di Hub</option>
+            <option>Dikirim ke Kantor Tujuan</option>
+            <option>Sampai Tujuan</option>
+          </select>
+        </label>
+        <label>Keterangan: <input v-model="newTracking.keterangan" placeholder="Contoh: Paket tiba di Makassar" required></label>
+        <div class="form-actions">
+          <button type="submit">Tambahkan Riwayat</button>
+          <button type="button" @click="closeTracking">Tutup</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <small>
+        <p><strong>Tugas Praktik 2 - Vue.js</strong></p>
+        <p>Created by: <strong>Pepy Ilhadi Beltra (048347842)</strong></p>
+      </small>
+    </footer>
+  </div>
+
+  <!-- Urutan script harus seperti ini -->
+  <script src="js/dataBahanAjar.js"></script>
+  <script src="js/tracking-app.js"></script>
+</body>
+</html>
